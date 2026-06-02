@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityCalc - Premium Full-Stack Graphing Calculator</title>
+    
+    <!-- SEO and Meta Tags -->
+    <meta name="description" content="A state-of-the-art full-stack scientific and graphing calculator. Features high-precision math parsing, interactive 2D function plotting, and cross-device synced calculation history.">
+    <meta name="keywords" content="calculator, graphing, scientific calculator, online graphing calculator, math solver, full stack calculator">
+    <meta name="author" content="Antigravity">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Deep Ambient Animated Background Glows -->
+    <div class="bg-glow bg-glow-1" id="glow1"></div>
+    <div class="bg-glow bg-glow-2" id="glow2"></div>
+
+    <!-- Main Application Shell -->
+    <div class="app-container">
+        
+        <!-- Header / Navigation Bar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">∞</span>
+                <h1>InfinityCalc<span class="logo-sub">v1.0</span></h1>
+            </div>
+            <div class="header-controls">
+                <button class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+                    <span class="btn-icon">☀️</span>
+                </button>
+                <button class="pill-btn auth-trigger" id="authGateBtn" title="Sign In to Sync History">
+                    <span class="btn-icon">👤</span> <span id="authGateText">Sign In</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Tab Switcher (Visible only on smaller viewports) -->
+        <nav class="mobile-tabs" aria-label="Mobile Navigation">
+            <button class="mobile-tab-btn active" id="tabBtnCalc" data-target="calcSection">Calculator</button>
+            <button class="mobile-tab-btn" id="tabBtnGraph" data-target="graphSection">Graphing</button>
+            <button class="mobile-tab-btn" id="tabBtnHistory" data-target="historySection">History</button>
+        </nav>
+
+        <!-- Main Workplace Grid -->
+        <main class="workspace-grid">
+            
+            <!-- SECTION 1: Calculator Panel -->
+            <section class="panel-card calculator-panel" id="calcSection">
+                <!-- Display Area -->
+                <div class="display-container">
+                    <div class="display-sub" id="displaySub" aria-live="polite"></div>
+                    <div class="display-main" id="displayMain" tabindex="0" role="textbox" aria-label="Calculator Display">0</div>
+                    <div class="display-cursor" id="displayCursor"></div>
+                </div>
+
+                <!-- Mode Indicator / Info Line -->
+                <div class="mode-bar">
+                    <span class="badge" id="angleMode">RAD</span>
+                    <span class="error-msg" id="calcError" aria-live="assertive"></span>
+                </div>
+
+                <!-- Keypad Grid -->
+                <div class="keypad-grid" id="calcKeypad">
+                    <!-- Scientific Operators Row 1 -->
+                    <button class="key-btn op-scientific" id="keySin" data-action="func" data-val="sin(">sin</button>
+                    <button class="key-btn op-scientific" id="keyCos" data-action="func" data-val="cos(">cos</button>
+                    <button class="key-btn op-scientific" id="keyTan" data-action="func" data-val="tan(">tan</button>
+                    <button class="key-btn op-scientific" id="keySqrt" data-action="func" data-val="sqrt(">√</button>
+                    <button class="key-btn op-scientific" id="keyPow" data-action="op" data-val="^">xʸ</button>
+
+                    <!-- Scientific Operators Row 2 -->
+                    <button class="key-btn op-scientific" id="keyLog" data-action="func" data-val="log(">log</button>
+                    <button class="key-btn op-scientific" id="keyLn" data-action="func" data-val="ln(">ln</button>
+                    <button class="key-btn op-scientific" id="keyAbs" data-action="func" data-val="abs(">abs</button>
+                    <button class="key-btn op-scientific" id="keyPi" data-action="const" data-val="pi">π</button>
+                    <button class="key-btn op-scientific" id="keyE" data-action="const" data-val="e">e</button>
+
+                    <!-- Row 3 -->
+                    <button class="key-btn op-control" id="keyAC" data-action="ac">AC</button>
+                    <button class="key-btn op-control" id="keyC" data-action="c">C</button>
+                    <button class="key-btn op-control" id="keyBack" data-action="backspace">⌫</button>
+                    <button class="key-btn op-scientific" id="keyOpenParen" data-action="char" data-val="(">(</button>
+                    <button class="key-btn op-scientific" id="keyCloseParen" data-action="char" data-val=")">)</button>
+
+                    <!-- Numbers and Arithmetic Grid -->
+                    <button class="key-btn num-key" id="key7" data-action="char" data-val="7">7</button>
+                    <button class="key-btn num-key" id="key8" data-action="char" data-val="8">8</button>
+                    <button class="key-btn num-key" id="key9" data-action="char" data-val="9">9</button>
+                    <button class="key-btn op-basic" id="keyDiv" data-action="op" data-val="/">÷</button>
+                    <button class="key-btn op-scientific" id="keyMod" data-action="op" data-val="%">mod</button>
+
+                    <button class="key-btn num-key" id="key4" data-action="char" data-val="4">4</button>
+                    <button class="key-btn num-key" id="key5" data-action="char" data-val="5">5</button>
+                    <button class="key-btn num-key" id="key6" data-action="char" data-val="6">6</button>
+                    <button class="key-btn op-basic" id="keyMul" data-action="op" data-val="*">×</button>
+                    <button class="key-btn op-scientific" id="keyGraphPlot" data-action="plot" title="Plot active expression as y=f(x)">Plot</button>
+
+                    <button class="key-btn num-key" id="key1" data-action="char" data-val="1">1</button>
+                    <button class="key-btn num-key" id="key2" data-action="char" data-val="2">2</button>
+                    <button class="key-btn num-key" id="key3" data-action="char" data-val="3">3</button>
+                    <button class="key-btn op-basic" id="keySub" data-action="op" data-val="-">−</button>
+                    <button class="key-btn op-basic" id="keyAdd" data-action="op" data-val="+">+</button>
+
+                    <button class="key-btn num-key double-width" id="key0" data-action="char" data-val="0">0</button>
+                    <button class="key-btn num-key" id="keyDot" data-action="char" data-val=".">.</button>
+                    <button class="key-btn op-equals" id="keyEquals" data-action="eval">=</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Graphing Board Panel -->
+            <section class="panel-card graph-panel" id="graphSection">
+                <div class="panel-header">
+                    <h2>Graphing Board</h2>
+                    <div class="graph-expression-bar">
+                        <span class="func-prefix">f(x) =</span>
+                        <input type="text" id="graphInput" placeholder="sin(x) * x" value="x^2 - 4">
+                        <button class="pill-btn accent" id="graphUpdateBtn">Plot</button>
+                    </div>
+                </div>
+                <!-- Interactive Graph Area -->
+                <div class="graph-canvas-container" id="canvasContainer">
+                    <canvas id="graphCanvas"></canvas>
+                    
+                    <!-- Real-time cursor coordinates readout overlay -->
+                    <div class="graph-readout" id="graphReadout">
+                        x: 0.000, y: 0.000
+                    </div>
+                    
+                    <!-- Graph Controls -->
+                    <div class="graph-controls">
+                        <button class="zoom-btn" id="zoomInBtn" title="Zoom In">+</button>
+                        <button class="zoom-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+                        <button class="zoom-btn" id="zoomResetBtn" title="Reset View">⟲</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: History Sidebar Panel -->
+            <section class="panel-card history-panel" id="historySection">
+                <div class="panel-header">
+                    <h2>History Sync</h2>
+                    <button class="text-link-btn" id="clearHistoryBtn">Clear</button>
+                </div>
+                
+                <div class="history-content">
+                    <!-- Unauthenticated history banner -->
+                    <div class="auth-promo-box" id="authPromo">
+                        <p>👤 Sign in to save your calculation history and sync across devices.</p>
+                        <button class="pill-btn auth-trigger">Sign In / Register</button>
+                    </div>
+                    
+                    <!-- Active History Feed -->
+                    <div class="history-feed" id="historyFeed" aria-live="polite">
+                        <div class="empty-feed">No recent calculations.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: Credentials & Gateway (Authentication Portal) -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="closeAuthModal" aria-label="Close modal">×</button>
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="authTabLogin">Sign In</button>
+                <button class="auth-tab-btn" id="authTabRegister">Register</button>
+            </div>
+            
+            <form class="auth-form" id="authForm" novalidate>
+                <div class="form-group">
+                    <label for="authUsername">Username</label>
+                    <input type="text" id="authUsername" placeholder="Enter username (min 3 chars)" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter password (min 5 chars)" required>
+                </div>
+                <div class="error-msg text-center" id="authError" aria-live="assertive"></div>
+                <button type="submit" class="pill-btn full-width accent" id="authSubmitBtn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Modules -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
